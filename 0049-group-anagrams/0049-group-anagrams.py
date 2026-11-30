@@ -4,15 +4,17 @@ class Solution(object):
         :type strs: List[str]
         :rtype: List[List[str]]
         """
-        groups={}
-        for value in strs:
-            # firstly  sort the each  element
-            sort_value=tuple(sorted(value))
-             # check the element  is there not?
-           
-            if sort_value not in groups:
-                groups[sort_value]=[]# if not then  make the  key   for it 
-                groups[sort_value].append(value)# then  for that key push the value  in the lst  form 
-            else : groups[sort_value].append(value) # else if there then  jsut  push  acc to their   keys 
-        return list(groups.values())# lst just  retuen the ans in the  form  of  list 
+        anagrams={}
+        # approach is that  simple first read all elmement one by one in form the  str lsit 
+        for i in strs:
+        #then sort teh strings and use it as key in the hashmap
+            sorted_str= ''.join(sorted(i))
+        #check if the key  present inthe angram haspmap or not if present then append the value to the key else create new key and value pair
+            if sorted_str in anagrams:
+                anagrams[sorted_str].append(i)
+            else:
+                anagrams[sorted_str] = [i]
+
+        return list(anagrams.values())
+
         
